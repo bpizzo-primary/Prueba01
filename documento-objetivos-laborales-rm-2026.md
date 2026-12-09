@@ -5,7 +5,7 @@
 - **Fecha límite de cumplimiento:** `31/12/2026`
 - **Fuentes utilizadas (exclusivamente material compartido):**
   1. Imagen con la definición de los **5 objetivos laborales**.
-  2. Colección de Postman `RM - Objetivos` ([RM - Objetivos.postman_collection 25-11-26.json](postman/RM%20-%20Objetivos.postman_collection%2025-11-26.json), `id`: `63e531e1-296a-4d56-a19d-a59aec0ba83d`) y detalle individual por endpoint ([postman/endpoints/README.md](postman/endpoints/README.md)).
+  2. Colección de Postman `RM - Objetivos` ([RM - Objetivos.postman_collection 25-11-26.json](postman/RM%20-%20Objetivos.postman_collection%2025-11-26.json), `id`: `63e531e1-296a-4d56-a19d-a59aec0ba83d`), detalle individual por endpoint ([postman/endpoints/README.md](postman/endpoints/README.md)) y **5 environments de prueba** sanitizados ([postman/environments/README.md](postman/environments/README.md)).
   3. Carpeta con **14 consultas SQL** ([sql rm/](sql%20rm/)).
 
 > [!NOTE]
@@ -59,7 +59,7 @@
   - `APIBO / AuthToken (autenticación)` extrae `respuesta.Value` y guarda automáticamente la variable de entorno `tok`.
   - Los **8 GET de `AP5 - Modo Simulación`** (`GetSimulacion`, `GetCartera`, `GetDRP`, `GetMargenes`, `GetSaldosFinalidad`, `GetLOPALyC`, `GRÁFICOS`, `GetDatosOriginales`) incluyen un script `prerequest` activo con espera de **30 segundos** (`setTimeout(..., 30000)`) para dar tiempo al procesamiento de la simulación antes de consultar resultados.
   - Los GET de `APIBO` incluyen un script `prerequest` de 60 segundos actualmente comentado.
-- **Variables de entorno parametrizadas (`14`):** `IP-Environment`, `IP-Environment-PBP`, `user`, `pass`, `tok`, `Token`, `token`, `Usuario`, `MCCod`, `CELId`, `NeteoId`, `ContratoId`, `Precio`, `Rango`.
+- **Variables de entorno parametrizadas (`14`) y environments (`5`):** `IP-Environment`, `IP-Environment-PBP`, `user`, `pass`, `tok`, `Token`, `token`, `Usuario`, `MCCod`, `CELId`, `NeteoId`, `ContratoId`, `Precio`, `Rango` — distribuidas en los **5 environments** versionados sin secretos en [postman/environments/README.md](postman/environments/README.md) (`RM - TEST - ADMIN`, `RM - TEST - CEL`, `RM - TEST - MC`, `Simulaciones TEST` y `Controles - Riesgos - TEST`).
 
 > [!IMPORTANT]
 > En la colección conviven `{{tok}}` (usado en `Authorization: Token {{tok}}` dentro de `APIBO`), `{{Token}}` (en rutas de `Dashboard`) y un nombre de request con `{{token}}` en minúscula (`api/interesabierto/{{token}}/getfiltersneteo`, cuya URL usa `{{Token}}`). Conviene unificar el naming en el environment antes de ejecutar toda la colección en runner/Newman.
